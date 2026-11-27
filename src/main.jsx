@@ -84,7 +84,7 @@ function App() {
         <div className="preview-heading"><div><span className="eyebrow">VISUALIZAÇÃO</span><h2>Prévia do documento</h2></div><span className="page-count">{pages.length} {pages.length === 1 ? 'página' : 'páginas'}</span></div>
         <div className="paper-stack">
           {pages.map((page, pageIndex)=><div className="paper-page" key={pageIndex}>
-            <div className="doc-header"><div className="doc-logo">XPÉ SIAL</div><div className="doc-title"><strong>{protocol || 'Nº DO PROCESSO'} Arquivo Fotográfico</strong><span>Companhia de Saneamento Básico do Estado de São Paulo</span></div><div className="sabesp-mark">sabesp<small>Companhia de Saneamento</small></div></div>
+            <div className="doc-header"><div className="doc-logo"><img src="/logos/xpesial.png" alt="XPÉ SIAL"/></div><div className="doc-title"><strong>{protocol || 'Nº DO PROCESSO'} Arquivo Fotográfico</strong><span>Companhia de Saneamento Básico do Estado de São Paulo</span></div><div className="sabesp-mark"><img src="/logos/sabesp.png" alt="Sabesp"/></div></div>
             <div className="doc-body">
               <div className="doc-meta"><div><strong>Assunto:</strong> {subject || '—'}<br/><strong>Localização:</strong> {[street,location].filter(Boolean).join(', ') || '—'}</div><div className="doc-date"><strong>DATA:</strong> {fmtDate(date)}</div></div>
               <div className="photo-grid">{page.map((p,i)=><div className="doc-photo" key={p.id}><div className="doc-image"><img src={p.url} alt="Fotografia do relatório"/></div><div className="process-line">Nº DO PROCESSO: {protocol || '—'}</div><div className="photo-caption">{p.caption || ' '}</div></div>)}</div>
